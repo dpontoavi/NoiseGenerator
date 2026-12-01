@@ -27,14 +27,14 @@ namespace procedural {
         if (x < 0 || x >= width || y < 0 || y >= height) {
             throw std::out_of_range("Coordinates out of bounds");
         }
-        return data[static_cast<std::size_t>(y) * width * x];
+        return data[static_cast<std::size_t>(y) * width + x];
     }
 
     const float& NoiseMap::at(int x, int y) const {
         if (x < 0 || x >= width || y < 0 || y >= height) {
             throw std::out_of_range("Coordinates out of bounds");
         }
-        return data[static_cast<std::size_t>(y) * width * x];
+        return data[static_cast<std::size_t>(y) * width + x];
     }
 
     const std::vector<float>& NoiseMap::getData() const {
