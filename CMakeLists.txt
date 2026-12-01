@@ -7,5 +7,16 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(NoiseGenerator
     src/main.cpp
+    src/core/NoiseMap.cpp
+    src/core/Perlin.cpp
+    src/core/Simplex.cpp
+    src/core/Fractal.cpp
+    src/visualization/NoiseRenderer.cpp
+    src/visualization/Renderer.cpp
+    src/visualization/Application.cpp
+ )
+
+ target_include_directories(NoiseGenerator PRIVATE
+   /include
  )
 
