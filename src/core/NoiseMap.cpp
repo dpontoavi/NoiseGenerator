@@ -3,18 +3,17 @@
 
 namespace procedural {
 
+    std::size_t checkedArea(int width, int height) {
+        if (width <= 0 || height <= 0) {
+            throw std::invalid_argument("Width and height must be positive integers");
+        }
+        return static_cast<std::size_t>(width) * static_cast<std::size_t>(height);
+    }
+
     NoiseMap::NoiseMap(int width, int height) : 
         width(width), 
         height(height), 
-        data(
-            static_cast<std::size_t>(width) *
-            static_cast<std::size_t>(height), 0.0f) 
-        
-        {
-            if (width <= 0 || height <= 0) {
-                throw std::invalid_argument("Width and height must be positive integers");
-            }
-        }
+        data(checkedArea(width, height), 0.0f) {}
 
     int NoiseMap::getWidth() const {
         return width;
