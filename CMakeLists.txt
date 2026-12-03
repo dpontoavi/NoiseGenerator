@@ -14,6 +14,7 @@ add_executable(NoiseGenerator
     src/visualization/NoiseRenderer.cpp
     src/visualization/Renderer.cpp
     src/visualization/Application.cpp
+    src/core/NoiseGenerator.cpp
  )
 
  target_include_directories(NoiseGenerator PRIVATE
