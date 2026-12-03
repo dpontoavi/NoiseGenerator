@@ -4,6 +4,7 @@
 #include "../include/procedural/core/NoiseGenerator.hpp"
 #include "../include/procedural/core/Perlin.hpp"
 #include "../include/procedural/core/Ridged.hpp"
+#include "../include/procedural/core/RidgedMultiFractal.hpp"
 
 #include <iostream>
 #include <iomanip>
@@ -64,19 +65,21 @@ int main(int, char**){
     SetConsoleOutputCP(CP_UTF8);
     procedural::Perlin noise(123);
     
-    procedural::Ridged ridgedNoise(noise);
+    procedural::RidgedMultiFractal ridgedNoise(noise,
+        5, 
+        0.5f, 
+        2.0f, 
+        2.0f, 
+        1.0f);
 
     procedural::NoiseGenerator generator(0.08f);
 
     procedural::NoiseMap noiseMap = generator.generateNoiseMap(ridgedNoise, 180, 60);
-    procedural::NoiseMap fractalNoiseMap = generator.generateNoiseMap(procedural::Fractal(noise, 5, 0.5f, 2.0f), 180, 60);
-    procedural::NoiseMap fractalRidgedNoiseMap = generator.generateNoiseMap(procedural::Fractal(ridgedNoise, 5, 0.5f, 2.0f), 180, 60);
+    procedural::NoiseMap noiseMap2 = generator.generateNoiseMap(procedural::Fractal(procedural::Ridged(noise), 5, 0.5f, 2.0f), 180, 60);
     std::cout << std::fixed << std::setprecision(4);
 
     printNoiseMapAscii(noiseMap);
-    printNoiseMapAscii(fractalNoiseMap);
-    printNoiseMapAscii(fractalRidgedNoiseMap);
-
+    printNoiseMapAscii(noiseMap2);
     return 0;
 
 }
