@@ -1,6 +1,6 @@
 
 #include "../include/procedural/core/NoiseMap.hpp"
-//#include "../include/procedural/core/Noise2D.hpp"
+#include "../include/procedural/core/Fractal.hpp"
 #include "../include/procedural/core/NoiseGenerator.hpp"
 #include "../include/procedural/core/Perlin.hpp"
 
@@ -62,15 +62,37 @@ class TestNoise2D : public procedural::Noise2D {
 int main(int, char**){
     SetConsoleOutputCP(CP_UTF8);
     procedural::Perlin noise(123);
-
+    procedural::Fractal fBm0(
+        noise,
+        3,
+        0.5f,
+        2.0f
+    );
+    procedural::Fractal fBm1(
+        noise,
+        5,
+        0.5f,
+        2.0f
+    );
+    procedural::Fractal fBm2(
+        noise,
+        8,
+        0.5f,
+        2.0f
+    );
     procedural::NoiseGenerator generator(0.08f);
-
-    procedural::NoiseMap noiseMap =
-        generator.generateNoiseMap(noise, 180, 60);
 
     std::cout << std::fixed << std::setprecision(4);
 
-    printNoiseMapAscii(noiseMap);
+    procedural::NoiseMap map0 = generator.generateNoiseMap(fBm0, 180, 60);
+    std::cout << "fBm with 3 octaves:\n";
+    printNoiseMapAscii(map0);
+    procedural::NoiseMap map1 = generator.generateNoiseMap(fBm1, 180, 60);
+    std::cout << "\nfBm with 5 octaves:\n";
+    printNoiseMapAscii(map1);
+    procedural::NoiseMap map2 = generator.generateNoiseMap(fBm2, 180, 60);
+    std::cout << "\nfBm with 8 octaves:\n";
+    printNoiseMapAscii(map2);
 
     return 0;
 
