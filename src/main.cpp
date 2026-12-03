@@ -1,16 +1,17 @@
-
-#include "../include/procedural/core/NoiseMap.hpp"
-#include "../include/procedural/core/Fractal.hpp"
-#include "../include/procedural/core/NoiseGenerator.hpp"
-#include "../include/procedural/core/Perlin.hpp"
-#include "../include/procedural/core/Ridged.hpp"
-#include "../include/procedural/core/RidgedMultiFractal.hpp"
+#define SDL_MAIN_HANDLED
+#include "procedural/core/NoiseMap.hpp"
+#include "procedural/core/Fractal.hpp"
+#include "procedural/core/NoiseGenerator.hpp"
+#include "procedural/core/Perlin.hpp"
+#include "procedural/core/Ridged.hpp"
+#include "procedural/core/RidgedMultiFractal.hpp"
 
 #include <iostream>
 #include <iomanip>
 #include <windows.h>
 #include <array>
 #include <algorithm>
+#include <SDL2/SDL.h>
 /*
 class TestNoise2D : public procedural::Noise2D {
     public:
@@ -61,7 +62,8 @@ class TestNoise2D : public procedural::Noise2D {
     }
 }
 
-int main(int, char**){
+int main(int argc, char* argv[]){
+    /*
     SetConsoleOutputCP(CP_UTF8);
     procedural::Perlin noise(123);
     
@@ -82,4 +84,41 @@ int main(int, char**){
     printNoiseMapAscii(noiseMap2);
     return 0;
 
+
+    */
+    SDL_SetMainReady();
+
+    if (SDL_Init(SDL_INIT_VIDEO) < 0) {
+        std::cerr << "SDL_Init Error: " << SDL_GetError() << std::endl;
+        return 1;
+    }
+    SDL_Window* window = SDL_CreateWindow(
+        "2D NoiseMap / HeightMap Generator",
+        SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
+        800, 600,
+        SDL_WINDOW_SHOWN
+    );
+
+    if (!window) {
+        std::cerr << "SDL_CreateWindow Error: " << SDL_GetError() << std::endl;
+        SDL_Quit();
+        return 1;
+    }
+    bool running = true;
+    SDL_Event event;
+
+    while (running) {
+        while (SDL_PollEvent(&event)) {
+            if (event.type == SDL_QUIT) {
+                running = false;
+            }
+        }
+
+        // Rendering code would go here
+
+        SDL_Delay(16); // Roughly 60 FPS
+    }
+    SDL_DestroyWindow(window);
+    SDL_Quit();
+    return 0;
 }

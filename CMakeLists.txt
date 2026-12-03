@@ -22,6 +22,6 @@ add_executable(NoiseGenerator
  )
 
  target_include_directories(NoiseGenerator PRIVATE
-   /include
+   ${CMAKE_CURRENT_SOURCE_DIR}/include
  )
  target_link_libraries(NoiseGenerator PRIVATE SDL2::SDL2)
