@@ -5,6 +5,8 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+find_package(SDL2 CONFIG REQUIRED)
+
 add_executable(NoiseGenerator
     src/main.cpp
     src/core/NoiseMap.cpp
@@ -22,4 +24,4 @@ add_executable(NoiseGenerator
  target_include_directories(NoiseGenerator PRIVATE
    /include
  )
-
+ target_link_libraries(NoiseGenerator PRIVATE SDL2::SDL2)
