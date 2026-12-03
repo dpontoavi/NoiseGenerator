@@ -1,3 +1,5 @@
+#pragma once
+
 #include "Noise2D.hpp"
 
 namespace procedural {
