@@ -1,16 +1,18 @@
-
-#include "../include/procedural/core/NoiseMap.hpp"
-#include "../include/procedural/core/Fractal.hpp"
-#include "../include/procedural/core/NoiseGenerator.hpp"
-#include "../include/procedural/core/Perlin.hpp"
-#include "../include/procedural/core/Ridged.hpp"
-#include "../include/procedural/core/RidgedMultiFractal.hpp"
+#define SDL_MAIN_HANDLED
+#include "core/NoiseMap.hpp"
+#include "core/Fractal.hpp"
+#include "core/NoiseGenerator.hpp"
+#include "core/Perlin.hpp"
+#include "core/Ridged.hpp"
+#include "core/RidgedMultiFractal.hpp"
+#include "visualization/Application.hpp"
 
 #include <iostream>
 #include <iomanip>
 #include <windows.h>
 #include <array>
 #include <algorithm>
+#include <SDL2/SDL.h>
 /*
 class TestNoise2D : public procedural::Noise2D {
     public:
@@ -61,7 +63,8 @@ class TestNoise2D : public procedural::Noise2D {
     }
 }
 
-int main(int, char**){
+int main(int argc, char* argv[]){
+    /*
     SetConsoleOutputCP(CP_UTF8);
     procedural::Perlin noise(123);
     
@@ -82,4 +85,11 @@ int main(int, char**){
     printNoiseMapAscii(noiseMap2);
     return 0;
 
+
+    */
+    SDL_SetMainReady();
+
+    visualization::Application app;
+    app.run();
+    return 0;
 }
