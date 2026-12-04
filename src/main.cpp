@@ -1,10 +1,11 @@
 #define SDL_MAIN_HANDLED
-#include "procedural/core/NoiseMap.hpp"
-#include "procedural/core/Fractal.hpp"
-#include "procedural/core/NoiseGenerator.hpp"
-#include "procedural/core/Perlin.hpp"
-#include "procedural/core/Ridged.hpp"
-#include "procedural/core/RidgedMultiFractal.hpp"
+#include "core/NoiseMap.hpp"
+#include "core/Fractal.hpp"
+#include "core/NoiseGenerator.hpp"
+#include "core/Perlin.hpp"
+#include "core/Ridged.hpp"
+#include "core/RidgedMultiFractal.hpp"
+#include "visualization/Application.hpp"
 
 #include <iostream>
 #include <iomanip>
@@ -88,37 +89,7 @@ int main(int argc, char* argv[]){
     */
     SDL_SetMainReady();
 
-    if (SDL_Init(SDL_INIT_VIDEO) < 0) {
-        std::cerr << "SDL_Init Error: " << SDL_GetError() << std::endl;
-        return 1;
-    }
-    SDL_Window* window = SDL_CreateWindow(
-        "2D NoiseMap / HeightMap Generator",
-        SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
-        800, 600,
-        SDL_WINDOW_SHOWN
-    );
-
-    if (!window) {
-        std::cerr << "SDL_CreateWindow Error: " << SDL_GetError() << std::endl;
-        SDL_Quit();
-        return 1;
-    }
-    bool running = true;
-    SDL_Event event;
-
-    while (running) {
-        while (SDL_PollEvent(&event)) {
-            if (event.type == SDL_QUIT) {
-                running = false;
-            }
-        }
-
-        // Rendering code would go here
-
-        SDL_Delay(16); // Roughly 60 FPS
-    }
-    SDL_DestroyWindow(window);
-    SDL_Quit();
+    visualization::Application app;
+    app.run();
     return 0;
 }
