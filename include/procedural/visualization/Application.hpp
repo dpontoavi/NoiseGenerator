@@ -19,6 +19,7 @@ namespace visualization {
             SDL_Renderer* renderer = nullptr;
 
             NoiseRenderer* noiseRenderer = nullptr;
+            procedural::NoiseMap* noiseMap = nullptr;
             
             bool running = false;
     };

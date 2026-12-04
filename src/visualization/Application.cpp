@@ -1,13 +1,18 @@
 #include "visualization/Application.hpp"
 #include "core/NoiseGenerator.hpp"
 #include "core/Perlin.hpp"
+#include "core/Ridged.hpp"
+#include "core/RidgedMultiFractal.hpp"
+#include "core/Fractal.hpp"
 
 #include <iostream>
+#include <random>
+#include <algorithm>
 
 namespace visualization {
     Application::Application() {}
     Application::~Application() {
-
+        delete noiseMap;
         delete noiseRenderer;
         if (renderer) {
             SDL_DestroyRenderer(renderer);
@@ -21,7 +26,18 @@ namespace visualization {
         if (SDL_Init(SDL_INIT_VIDEO) < 0) {
             return false;
         }
-        noiseRenderer = new NoiseRenderer(renderer);
+
+        //noise section
+        procedural::NoiseGenerator generator(0.008f);
+        std::random_device rd;
+        std::mt19937 rng(rd());
+        std::uniform_int_distribution<uint32_t> dist(0, 1000000);
+        procedural::Perlin perlinNoise(dist(rng));
+        procedural::Ridged ridgedNoise(perlinNoise);
+        procedural::Fractal fractalNoise(perlinNoise, 5, 0.5f, 2.0f);
+        procedural::RidgedMultiFractal ridgedMultiFractalNoise(ridgedNoise, 5, 0.5f, 2.0f, 2.0f, 1.0f);
+        noiseMap = new procedural::NoiseMap (generator.generateNoiseMap(fractalNoise, 800, 600)); 
+            
         window = SDL_CreateWindow(
             "2D NoiseMap / HeightMap Generator",
             SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
@@ -40,6 +56,7 @@ namespace visualization {
             std::cerr << "SDL_CreateRenderer Error: " << SDL_GetError() << std::endl;
             return false;
         }
+        noiseRenderer = new NoiseRenderer(renderer);
         running = true;
         return true;
         
@@ -55,8 +72,12 @@ namespace visualization {
     void Application::render() {
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
-        // Rendering code would go here
+
+        noiseRenderer->render(*noiseMap);
+
         SDL_RenderPresent(renderer);
+
+        //std::cout << noiseMap->at(400, 300) << std::endl;
     }
     void Application::run() {
         if (!initialize()) {
